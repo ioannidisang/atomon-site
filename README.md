@@ -4,8 +4,8 @@ Static site for https://atomon.si (GitHub Pages, custom domain in `CNAME`).
 
 The home page presents Atomon as an early-stage AI startup and the software products it owns. Project pages:
 
-- `/app/` — our live mobile app. The page does not name the app.
-- `/maylo/` — redirects to `/app/`
+- `/maylo/` — Maylo, Daily Brain Puzzles, live on the App Store and Google Play
+- `/app/` — redirects to `/maylo/`
 - `/dare-with-me/` — live on Google Play, 18+
 - `/idolingo/course/` — under development (legal pages stay at `/idolingo/`)
 - `/mr-atlas/` — YouTube channel is live; the app is under development

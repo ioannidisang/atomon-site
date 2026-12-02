@@ -200,6 +200,21 @@ a:hover { color: var(--sun); }
   flex-direction: column;
   min-width: 0;
 }
+.card.feature { grid-column: 1 / -1; }
+.card.feature h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.card-visual { position: relative; }
+.card-visual .hero-media {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  height: 100%;
+}
+.card-visual .hero-media video,
+.card-visual .hero-media .still {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .card-main { display: flex; flex-direction: column; text-decoration: none; color: inherit; flex: 1; }
 .card-main:hover { color: inherit; }
 .card-visual { aspect-ratio: 16 / 9; background: #f7f0e3; overflow: hidden; }
