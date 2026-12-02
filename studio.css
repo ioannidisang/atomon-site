@@ -200,6 +200,21 @@ a:hover { color: var(--sun); }
   flex-direction: column;
   min-width: 0;
 }
+.card.feature { grid-column: 1 / -1; }
+.card.feature h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.card-visual { position: relative; }
+.card-visual .hero-media {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  height: 100%;
+}
+.card-visual .hero-media video,
+.card-visual .hero-media .still {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .card-main { display: flex; flex-direction: column; text-decoration: none; color: inherit; flex: 1; }
 .card-main:hover { color: inherit; }
 .card-visual { aspect-ratio: 16 / 9; background: #f7f0e3; overflow: hidden; }
@@ -399,4 +414,79 @@ a:hover { color: var(--sun); }
   .card:hover, .button:hover { transform: none; }
   .hero-media.is-playing video { display: none; }
   .hero-media.is-playing .still { display: block; }
+}
+
+/* Portrait Maylo screen recording: no crop, capped height on desktop */
+.hero-media.phone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hero-media.phone video,
+.hero-media.phone .still {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(72vh, 720px);
+  aspect-ratio: 720 / 1392;
+  object-fit: contain;
+}
+.card.feature .card-visual {
+  aspect-ratio: auto;
+  height: min(52vh, 520px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.card.feature .card-visual .hero-media.phone {
+  position: relative;
+  inset: auto;
+  height: 100%;
+  width: auto;
+  margin: 0;
+}
+.card.feature .card-visual .hero-media.phone video,
+.card.feature .card-visual .hero-media.phone .still {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+}
+.feature-phone,
+.feature-text { color: inherit; text-decoration: none; }
+.feature-phone:hover,
+.feature-text:hover { color: inherit; }
+@media (min-width: 900px) {
+  .card.feature {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 40px;
+    padding: 28px 48px 28px 32px;
+  }
+  .card.feature .card-visual {
+    height: auto;
+    width: auto;
+    background: transparent;
+  }
+  .card.feature .card-visual .hero-media.phone,
+  .card.feature .card-visual .hero-media.phone video,
+  .card.feature .card-visual .hero-media.phone .still {
+    height: auto;
+    width: auto;
+    max-height: min(68vh, 620px);
+    max-width: 38vw;
+  }
+  .card.feature .feature-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    padding-right: 8px;
+  }
+  .card.feature .card-body { padding: 0; }
+  .card.feature .card-extra { padding: 8px 0 0; }
 }
